@@ -1,0 +1,349 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html {
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        scroll-behavior: smooth;
+        overflow-x: clip;
+    }
+
+    /* Proportional fluid scaling above 1374px:
+       At 1374px = 16px (exact baseline). At 1800px = ~21px (1.31x scale).
+       Grows fonts, cards, buttons & rem-sized media instead of adding empty side padding! */
+    @media (min-width: 1375px) {
+        html {
+            font-size: clamp(16px, 1.1645vw, 24px);
+        }
+    }
+
+    body {
+        @apply bg-tgtg-cream text-tgtg-ink font-sans text-[18px] sm:text-[19px] leading-[1.6];
+        overflow-x: clip;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+@layer components {
+    /* Full-Page Proportional Bangla Typography */
+    .tgtg-display-hero {
+        @apply font-display font-bold tracking-[-0.02em] leading-[1.1] text-[2.6rem] sm:text-[3.35rem] lg:text-[4.15rem];
+    }
+
+    .tgtg-display-h1 {
+        @apply font-display font-bold tracking-[-0.015em] leading-[1.15] text-[2rem] sm:text-[2.6rem] lg:text-[3.1rem];
+    }
+
+    .tgtg-display-h2 {
+        @apply font-display font-bold tracking-[-0.01em] leading-[1.2] text-[1.6rem] sm:text-[2.05rem];
+    }
+
+    .tgtg-display-h3 {
+        @apply font-display font-semibold leading-[1.25] text-[1.35rem] sm:text-[1.55rem];
+    }
+
+    .tgtg-pretitle {
+        @apply inline-flex items-center gap-2 font-sans text-base sm:text-[17px] font-bold text-tgtg-teal;
+    }
+
+    /* Minimalist Architectural Cards — Compact Padding + Smooth Elevation */
+    .ui-card {
+        @apply bg-white rounded-card border border-[#0F1A17]/10 shadow-[0_1px_3px_rgba(6,78,59,0.04)] transition-[border-color,box-shadow,transform] duration-300 ease-out-expo;
+    }
+
+    .ui-card-interactive {
+        @apply ui-card hover:border-tgtg-teal/40 hover:shadow-tgtg hover:-translate-y-1;
+    }
+
+    .ui-card-cream {
+        @apply bg-tgtg-cream rounded-card border border-[#0F1A17]/10;
+    }
+
+    .ui-card-teal {
+        @apply bg-tgtg-teal text-white rounded-card border border-tgtg-teal;
+    }
+
+    .ui-card-body {
+        @apply p-6 sm:p-7;
+    }
+
+    /* Substantial, Confident Buttons */
+    .ui-btn-primary {
+        @apply inline-flex items-center justify-center gap-2.5 px-6 py-3 min-h-[52px] rounded-control bg-tgtg-teal text-white border border-tgtg-teal text-[17px] sm:text-[18px] font-bold hover:bg-tgtg-emerald hover:border-tgtg-emerald hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-8px_rgba(6,78,59,0.45)] active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-tgtg-teal focus-visible:ring-offset-2 disabled:opacity-50 transition-[background-color,border-color,transform,box-shadow] duration-200 ease-out-expo;
+    }
+
+    .ui-btn-coral {
+        @apply inline-flex items-center justify-center gap-2.5 px-6 py-3 min-h-[52px] rounded-control bg-tgtg-coral text-white border border-tgtg-coral text-[17px] sm:text-[18px] font-bold hover:bg-[#B23E26] hover:border-[#B23E26] hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-8px_rgba(200,75,49,0.45)] active:translate-y-0 active:scale-[0.98] transition-[background-color,border-color,transform,box-shadow] duration-200 ease-out-expo;
+    }
+
+    .ui-btn-secondary {
+        @apply inline-flex items-center justify-center gap-2.5 px-6 py-3 min-h-[52px] rounded-control bg-white border border-[#0F1A17]/20 text-tgtg-ink text-[17px] sm:text-[18px] font-bold hover:border-tgtg-teal/50 hover:bg-tgtg-cream-alt hover:text-tgtg-teal hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-200 ease-out-expo;
+    }
+
+    .ui-btn-mint {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[46px] rounded-control bg-tgtg-yellow text-tgtg-deep border border-tgtg-yellow text-base sm:text-[17px] font-bold hover:bg-[#F7CF5B] hover:-translate-y-0.5 active:scale-[0.98] transition-[background-color,transform] duration-200 ease-out-expo;
+    }
+
+    .ui-btn-outline-cream {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[46px] rounded-control bg-white/10 border border-white/30 text-white text-base sm:text-[17px] font-semibold hover:bg-white/20 hover:-translate-y-0.5 active:scale-[0.98] transition-[background-color,transform] duration-200 ease-out-expo;
+    }
+
+    .ui-btn-dark {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[46px] rounded-control bg-tgtg-ink text-white border border-tgtg-ink text-base sm:text-[17px] font-semibold hover:bg-tgtg-teal active:scale-[0.98] transition-[background-color,transform] duration-200;
+    }
+
+    .ui-btn-danger {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[46px] rounded-control bg-red-600 text-white border border-red-600 text-base sm:text-[17px] font-semibold hover:bg-red-700 active:scale-[0.98] transition-[background-color,transform] duration-200;
+    }
+
+    .ui-btn-sm {
+        @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-control text-[15px] font-semibold active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-200;
+    }
+
+    /* Interactive Filter Chips */
+    .ui-pill-filter {
+        @apply inline-flex items-center gap-2 px-4 py-2 min-h-[46px] rounded-control border border-[#0F1A17]/15 bg-white text-tgtg-secondary text-[16px] sm:text-[17px] font-semibold hover:border-tgtg-teal/50 hover:text-tgtg-teal active:scale-[0.98] transition-[border-color,color,background-color,transform] duration-200 cursor-pointer;
+    }
+
+    .ui-pill-filter-active {
+        @apply inline-flex items-center gap-2 px-4 py-2 min-h-[46px] rounded-control border border-tgtg-teal bg-tgtg-teal text-white text-[16px] sm:text-[17px] font-semibold shadow-sm active:scale-[0.98] transition-[border-color,color,background-color,transform] duration-200 cursor-pointer;
+    }
+
+    /* Crisp Readable Form Controls */
+    .ui-input {
+        @apply block w-full rounded-control border-[#0F1A17]/15 bg-white text-[17px] sm:text-[18px] text-tgtg-ink placeholder:text-gray-400 focus:border-tgtg-teal focus:ring-2 focus:ring-tgtg-teal/15 min-h-[52px] px-4 py-3 transition-[border-color,box-shadow] duration-150;
+    }
+
+    .ui-select {
+        @apply block w-full rounded-control border-[#0F1A17]/15 bg-white text-[17px] sm:text-[18px] text-tgtg-ink focus:border-tgtg-teal focus:ring-2 focus:ring-tgtg-teal/15 min-h-[52px] pl-4 pr-10 py-3 transition-[border-color,box-shadow] duration-150;
+    }
+
+    .ui-label {
+        @apply block text-[16px] sm:text-[17px] font-bold text-tgtg-ink mb-2;
+    }
+
+    /* Readable Status Badges */
+    .ui-badge {
+        @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[15px] font-semibold tabular-nums;
+    }
+
+    .ui-badge-green {
+        @apply ui-badge bg-emerald-50 text-emerald-900 border border-emerald-200/80;
+    }
+
+    .ui-badge-teal {
+        @apply ui-badge bg-tgtg-teal text-white border border-tgtg-teal;
+    }
+
+    .ui-badge-yellow {
+        @apply ui-badge bg-amber-50 text-amber-900 border border-amber-200/80;
+    }
+
+    .ui-badge-amber {
+        @apply ui-badge bg-amber-50 text-amber-900 border border-amber-200/80;
+    }
+
+    .ui-badge-red {
+        @apply ui-badge bg-red-50 text-red-800 border border-red-200/80;
+    }
+
+    .ui-badge-blue {
+        @apply ui-badge bg-blue-50 text-blue-800 border border-blue-200/80;
+    }
+
+    .ui-badge-slate {
+        @apply ui-badge bg-tgtg-cream-alt text-tgtg-secondary border border-[#0F1A17]/15;
+    }
+
+    /* Compact Data Tables */
+    .ui-table-th {
+        @apply px-3.5 py-2.5 text-left text-sm font-bold text-tgtg-muted bg-tgtg-cream border-b border-[#0F1A17]/10;
+    }
+
+    .ui-table-td {
+        @apply px-3.5 py-2.5 text-base text-tgtg-ink;
+    }
+
+    /* Animated Route Progress Rail */
+    .sofra-route-rail {
+        @apply relative h-1.5 w-full bg-[#0F1A17]/[0.08] rounded-full overflow-hidden;
+    }
+
+    .sofra-route-rail-fill {
+        @apply h-full bg-gradient-to-r from-tgtg-teal to-tgtg-mint rounded-full transition-[width] duration-700 ease-out-expo;
+    }
+}
+
+/* =========================================================
+   REFINED PROFESSIONAL MOTION SYSTEM
+   ========================================================= */
+
+@keyframes sofraEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sofra-enter {
+    animation: sofraEnter 580ms var(--ease-out-expo) both;
+    animation-delay: var(--delay, 0ms);
+}
+
+@keyframes sofraLivePing {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    75%, 100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+.sofra-live-dot {
+    position: relative;
+    display: inline-flex;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: #10B981;
+    flex-shrink: 0;
+}
+
+.sofra-live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #10B981;
+    animation: sofraLivePing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+html.js-motion [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 560ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+        transform 560ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+
+html.js-motion [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Subtle Architectural Grid Background for Dark Impact Strip */
+.sofra-arch-grid {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+.sofra-header-scrolled {
+    box-shadow: 0 2px 16px -6px rgba(6, 78, 59, 0.12);
+}
+
+/* =========================================================
+   CUSTOM ANIMATED MAP PINS & CLUSTERS
+   ========================================================= */
+.sofra-map-pin-wrap {
+    background: transparent !important;
+    border: none !important;
+}
+
+.sofra-map-pin {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    background: #064E3B;
+    border: 2.5px solid #FFFFFF;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 4px 14px rgba(6, 78, 59, 0.35);
+    transition: transform 220ms var(--ease-out-expo), background-color 180ms ease;
+}
+
+.sofra-map-pin.is-urgent {
+    background: #C84B31;
+}
+
+.sofra-map-pin.is-active,
+.sofra-map-pin:hover {
+    transform: scale(1.2) translateY(-2px);
+    z-index: 50;
+}
+
+.sofra-map-pin-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    border: 2px solid rgba(6, 78, 59, 0.45);
+    animation: sofraLivePing 2.1s cubic-bezier(0, 0, 0.2, 1) infinite;
+    pointer-events: none;
+}
+
+.sofra-map-pin.is-urgent .sofra-map-pin-pulse {
+    border-color: rgba(200, 75, 49, 0.55);
+}
+
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+    background-color: rgba(6, 78, 59, 0.20) !important;
+}
+
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+    background-color: #064E3B !important;
+    color: #FFFFFF !important;
+    font-family: "Hind Siliguri", sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sofra-enter,
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+    }
+    .sofra-live-dot::after,
+    .sofra-map-pin-pulse {
+        animation: none;
+    }
+}
+
+.leaflet-container {
+    z-index: 10;
+    font-family: inherit;
+    border-radius: 0.75rem;
+}
