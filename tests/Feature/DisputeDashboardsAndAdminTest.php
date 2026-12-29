@@ -59,8 +59,8 @@ class DisputeDashboardsAndAdminTest extends TestCase
 
         $this->actingAs($donor)->get(route('dashboard.impact'))
             ->assertOk()
-            ->assertSee('10 kg')
-            ->assertSee('25 kg'); // 10 kg * 2.5 CO2e
+            ->assertSee('10 কেজি')
+            ->assertSee('25 কেজি'); // 10 kg * 2.5 CO2e
 
         $this->assertDatabaseHas('dashboard_caches', ['user_id' => $donor->id, 'key' => 'donor_impact']);
     }
@@ -70,7 +70,7 @@ class DisputeDashboardsAndAdminTest extends TestCase
         $admin = User::factory()->admin()->create();
         FoodListing::factory()->count(3)->create();
 
-        $this->actingAs($admin)->get(route('admin.analytics'))->assertOk()->assertSee('Platform Analytics Dashboard');
+        $this->actingAs($admin)->get(route('admin.analytics'))->assertOk()->assertSee('প্ল্যাটফর্ম বিশ্লেষণ ড্যাশবোর্ড');
 
         $csv = $this->actingAs($admin)->get(route('admin.analytics.export'));
         $csv->assertOk();

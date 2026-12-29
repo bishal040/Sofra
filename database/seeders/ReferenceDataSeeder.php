@@ -25,12 +25,12 @@ class ReferenceDataSeeder extends Seeder
     {
         // F-01 Food categories
         $categories = [
-            ['name' => 'Cooked Meals', 'slug' => 'cooked', 'max_safe_hours' => 12, 'is_high_risk' => false],
-            ['name' => 'Raw Produce & Groceries', 'slug' => 'raw', 'max_safe_hours' => 48, 'is_high_risk' => false],
-            ['name' => 'Raw Seafood & Dairy', 'slug' => 'high-risk-raw', 'max_safe_hours' => 6, 'is_high_risk' => true],
-            ['name' => 'Packaged & Sealed', 'slug' => 'packaged', 'max_safe_hours' => 168, 'is_high_risk' => false],
-            ['name' => 'Baked Goods', 'slug' => 'baked', 'max_safe_hours' => 48, 'is_high_risk' => false],
-            ['name' => 'Beverages', 'slug' => 'beverage', 'max_safe_hours' => 24, 'is_high_risk' => false],
+            ['name' => 'রান্না করা খাবার', 'slug' => 'cooked', 'max_safe_hours' => 12, 'is_high_risk' => false],
+            ['name' => 'তাজা শাকসবজি ও ফল', 'slug' => 'raw', 'max_safe_hours' => 48, 'is_high_risk' => false],
+            ['name' => 'কাঁচা মাছ ও দুগ্ধজাত', 'slug' => 'high-risk-raw', 'max_safe_hours' => 6, 'is_high_risk' => true],
+            ['name' => 'প্যাকেটজাত ও শুকনো খাবার', 'slug' => 'packaged', 'max_safe_hours' => 168, 'is_high_risk' => false],
+            ['name' => 'বেকারি ও রুটি-বান', 'slug' => 'baked', 'max_safe_hours' => 48, 'is_high_risk' => false],
+            ['name' => 'পানীয় ও জুস', 'slug' => 'beverage', 'max_safe_hours' => 24, 'is_high_risk' => false],
         ];
         foreach ($categories as $cat) {
             FoodCategory::updateOrCreate(['slug' => $cat['slug']], $cat);
@@ -38,15 +38,15 @@ class ReferenceDataSeeder extends Seeder
 
         // F-22 Nine FDA major allergens
         $allergens = [
-            ['name' => 'Milk / Dairy', 'fda_code' => 'MILK'],
-            ['name' => 'Eggs', 'fda_code' => 'EGG'],
-            ['name' => 'Fish', 'fda_code' => 'FISH'],
-            ['name' => 'Crustacean Shellfish', 'fda_code' => 'SHELLFISH'],
-            ['name' => 'Tree Nuts', 'fda_code' => 'TREE_NUTS'],
-            ['name' => 'Peanuts', 'fda_code' => 'PEANUTS'],
-            ['name' => 'Wheat / Gluten', 'fda_code' => 'WHEAT'],
-            ['name' => 'Soybeans', 'fda_code' => 'SOY'],
-            ['name' => 'Sesame', 'fda_code' => 'SESAME'],
+            ['name' => 'দুধ ও দুগ্ধজাত', 'fda_code' => 'MILK'],
+            ['name' => 'ডিম', 'fda_code' => 'EGG'],
+            ['name' => 'মাছ', 'fda_code' => 'FISH'],
+            ['name' => 'চিংড়ি ও শেলফিশ', 'fda_code' => 'SHELLFISH'],
+            ['name' => 'কাঠবাদাম ও বাদাম', 'fda_code' => 'TREE_NUTS'],
+            ['name' => 'চিনাবাদাম', 'fda_code' => 'PEANUTS'],
+            ['name' => 'গম ও গ্লুটেন', 'fda_code' => 'WHEAT'],
+            ['name' => 'সয়াবিন', 'fda_code' => 'SOY'],
+            ['name' => 'তিল', 'fda_code' => 'SESAME'],
         ];
         foreach ($allergens as $a) {
             AllergenTag::updateOrCreate(['fda_code' => $a['fda_code']], $a);
@@ -54,23 +54,23 @@ class ReferenceDataSeeder extends Seeder
 
         // F-22 Dietary tags
         foreach ([
-            ['name' => 'Halal', 'slug' => 'halal'],
-            ['name' => 'Vegetarian', 'slug' => 'vegetarian'],
-            ['name' => 'Vegan', 'slug' => 'vegan'],
-            ['name' => 'Gluten-Free', 'slug' => 'gluten-free'],
-            ['name' => 'Dairy-Free', 'slug' => 'dairy-free'],
-            ['name' => 'Nut-Free', 'slug' => 'nut-free'],
+            ['name' => 'হালাল', 'slug' => 'halal'],
+            ['name' => 'নিরামিষ', 'slug' => 'vegetarian'],
+            ['name' => 'ভেগান', 'slug' => 'vegan'],
+            ['name' => 'গ্লুটেন-মুক্ত', 'slug' => 'gluten-free'],
+            ['name' => 'দুগ্ধ-মুক্ত', 'slug' => 'dairy-free'],
+            ['name' => 'বাদাম-মুক্ত', 'slug' => 'nut-free'],
         ] as $tag) {
             DietaryTag::updateOrCreate(['slug' => $tag['slug']], $tag);
         }
 
         // F-11 Levels (Bronze 0-99, Silver 100-499, Gold 500-1499, Platinum 1500-4999, Diamond 5000+)
         foreach ([
-            ['name' => 'Bronze', 'min_points' => 0, 'max_points' => 99, 'badge_icon' => '🥉'],
-            ['name' => 'Silver', 'min_points' => 100, 'max_points' => 499, 'badge_icon' => '🥈'],
-            ['name' => 'Gold', 'min_points' => 500, 'max_points' => 1499, 'badge_icon' => '🥇'],
-            ['name' => 'Platinum', 'min_points' => 1500, 'max_points' => 4999, 'badge_icon' => '💎'],
-            ['name' => 'Diamond', 'min_points' => 5000, 'max_points' => null, 'badge_icon' => '👑'],
+            ['name' => 'ব্রোঞ্জ', 'min_points' => 0, 'max_points' => 99, 'badge_icon' => '🥉'],
+            ['name' => 'সিলভার', 'min_points' => 100, 'max_points' => 499, 'badge_icon' => '🥈'],
+            ['name' => 'গোল্ড', 'min_points' => 500, 'max_points' => 1499, 'badge_icon' => '🥇'],
+            ['name' => 'প্ল্যাটিনাম', 'min_points' => 1500, 'max_points' => 4999, 'badge_icon' => '💎'],
+            ['name' => 'ডায়মন্ড', 'min_points' => 5000, 'max_points' => null, 'badge_icon' => '👑'],
         ] as $lvl) {
             Level::updateOrCreate(['min_points' => $lvl['min_points']], $lvl);
         }
@@ -89,14 +89,14 @@ class ReferenceDataSeeder extends Seeder
 
         // F-11 Milestone badges
         foreach ([
-            ['name' => 'First Donation', 'slug' => 'first-donation', 'description' => 'Completed your very first food donation.', 'icon' => '🌱', 'criteria_type' => 'donation_count', 'criteria_value' => 1, 'category' => 'donor'],
-            ['name' => '10 Donations', 'slug' => '10-donations', 'description' => 'Completed 10 fulfilled food donations.', 'icon' => '🍽️', 'criteria_type' => 'donation_count', 'criteria_value' => 10, 'category' => 'donor'],
-            ['name' => '50 Meals Shared', 'slug' => '50-meals', 'description' => 'Shared at least 50 servings/meals with the community.', 'icon' => '🤝', 'criteria_type' => 'meals_shared', 'criteria_value' => 50, 'category' => 'donor'],
-            ['name' => '200 Meals Shared', 'slug' => '200-meals', 'description' => 'Shared at least 200 servings/meals.', 'icon' => '🌟', 'criteria_type' => 'meals_shared', 'criteria_value' => 200, 'category' => 'donor'],
-            ['name' => '7-Day Streak', 'slug' => '7-day-streak', 'description' => 'Donated on 7 consecutive days.', 'icon' => '🔥', 'criteria_type' => 'streak_days', 'criteria_value' => 7, 'category' => 'donor'],
-            ['name' => '30-Day Streak', 'slug' => '30-day-streak', 'description' => 'Donated on 30 consecutive days.', 'icon' => '🏆', 'criteria_type' => 'streak_days', 'criteria_value' => 30, 'category' => 'donor'],
-            ['name' => 'First Delivery', 'slug' => 'first-delivery', 'description' => 'Completed your first volunteer delivery.', 'icon' => '🚴', 'criteria_type' => 'deliveries', 'criteria_value' => 1, 'category' => 'volunteer'],
-            ['name' => 'Community Courier', 'slug' => '10-deliveries', 'description' => 'Completed 10 volunteer deliveries.', 'icon' => '🚀', 'criteria_type' => 'deliveries', 'criteria_value' => 10, 'category' => 'volunteer'],
+            ['name' => 'প্রথম অনুদান', 'slug' => 'first-donation', 'description' => 'আপনার প্রথম খাদ্য অনুদান সফলভাবে সম্পন্ন হয়েছে।', 'icon' => '🌱', 'criteria_type' => 'donation_count', 'criteria_value' => 1, 'category' => 'donor'],
+            ['name' => '১০টি অনুদান', 'slug' => '10-donations', 'description' => 'মোট ১০টি খাদ্য অনুদান সফলভাবে হস্তান্তর করেছেন।', 'icon' => '🍽️', 'criteria_type' => 'donation_count', 'criteria_value' => 10, 'category' => 'donor'],
+            ['name' => '৫০ বেলা খাবার', 'slug' => '50-meals', 'description' => 'কমিউনিটির সাথে অন্তত ৫০ জনের খাবার ভাগ করে নিয়েছেন।', 'icon' => '🤝', 'criteria_type' => 'meals_shared', 'criteria_value' => 50, 'category' => 'donor'],
+            ['name' => '২০০ বেলা খাবার', 'slug' => '200-meals', 'description' => 'অন্তত ২০০ জনের খাবার মানুষের কাছে পৌঁছে দিয়েছেন।', 'icon' => '🌟', 'criteria_type' => 'meals_shared', 'criteria_value' => 200, 'category' => 'donor'],
+            ['name' => '৭ দিনের ধারাবাহিকতা', 'slug' => '7-day-streak', 'description' => 'টানা ৭ দিন খাবার অনুদান দিয়েছেন।', 'icon' => '🔥', 'criteria_type' => 'streak_days', 'criteria_value' => 7, 'category' => 'donor'],
+            ['name' => '৩০ দিনের ধারাবাহিকতা', 'slug' => '30-day-streak', 'description' => 'টানা ৩০ দিন খাবার অনুদান দিয়েছেন।', 'icon' => '🏆', 'criteria_type' => 'streak_days', 'criteria_value' => 30, 'category' => 'donor'],
+            ['name' => 'প্রথম ডেলিভারি', 'slug' => 'first-delivery', 'description' => 'স্বেচ্ছাসেবক হিসেবে প্রথম খাবার পৌঁছে দিয়েছেন।', 'icon' => '🚴', 'criteria_type' => 'deliveries', 'criteria_value' => 1, 'category' => 'volunteer'],
+            ['name' => 'কমিউনিটি কুরিয়ার', 'slug' => '10-deliveries', 'description' => 'মোট ১০টি স্বেচ্ছাসেবক ডেলিভারি সম্পন্ন করেছেন।', 'icon' => '🚀', 'criteria_type' => 'deliveries', 'criteria_value' => 10, 'category' => 'volunteer'],
         ] as $badge) {
             Badge::updateOrCreate(['slug' => $badge['slug']], $badge);
         }

@@ -1,71 +1,71 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">Platform Analytics Dashboard</h2>
-                <p class="text-xs text-stone-500 mt-0.5">Range: {{ $start }} to {{ $end }} · Exportable to CSV</p>
+                <h1 class="font-display font-black uppercase tracking-normal text-2xl sm:text-3xl leading-tight text-tgtg-teal">প্ল্যাটফর্ম বিশ্লেষণ ড্যাশবোর্ড</h1>
+                <p class="text-sm text-tgtg-muted">তারিখের পরিসর: {{ $start }} থেকে {{ $end }} · CSV হিসেবে রপ্তানিযোগ্য</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-                <form method="GET" action="{{ route('admin.analytics') }}" class="flex flex-wrap items-center gap-2 text-xs">
-                    <input type="date" name="start_date" value="{{ $start }}" class="sofra-input w-auto py-1.5 min-h-[38px] text-xs">
-                    <span class="text-stone-400">to</span>
-                    <input type="date" name="end_date" value="{{ $end }}" class="sofra-input w-auto py-1.5 min-h-[38px] text-xs">
-                    <button type="submit" class="sofra-btn-secondary min-h-[38px] py-1.5">Apply</button>
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
+                <form method="GET" action="{{ route('admin.analytics') }}" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <input type="date" name="start_date" value="{{ $start }}" class="ui-input sm:w-44">
+                    <span class="hidden sm:inline text-tgtg-muted">থেকে</span>
+                    <input type="date" name="end_date" value="{{ $end }}" class="ui-input sm:w-44">
+                    <button type="submit" class="ui-btn-secondary">ফিল্টার প্রয়োগ করুন</button>
                 </form>
-                <a href="{{ route('admin.analytics.export', ['start_date' => $start, 'end_date' => $end]) }}" class="sofra-btn-primary min-h-[38px] py-1.5">⬇ Export CSV</a>
+                <a href="{{ route('admin.analytics.export', ['start_date' => $start, 'end_date' => $end]) }}" class="ui-btn-primary">CSV রপ্তানি করুন</a>
             </div>
         </div>
     </x-slot>
 
-    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
-        <div class="sofra-card p-5"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Total Users</p><p class="text-2xl font-extrabold text-stone-900 mt-1">{{ $summary['total_users'] }}</p></div>
-        <div class="sofra-card p-5"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Listings / Expired</p><p class="text-2xl font-extrabold text-stone-900 mt-1">{{ $summary['total_listings'] }} <span class="text-sm font-medium text-stone-400">/ {{ $summary['expired_listings'] }}</span></p></div>
-        <div class="sofra-card p-5"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Claim Rate</p><p class="text-2xl font-extrabold text-emerald-700 mt-1">{{ $summary['claim_rate_pct'] }}%</p></div>
-        <div class="sofra-card p-5"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Food Rescued</p><p class="text-2xl font-extrabold text-teal-700 mt-1">{{ $summary['kg_redistributed'] }} kg</p></div>
-        <div class="sofra-card p-5 col-span-2 lg:col-span-1"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Avg Time-to-Claim</p><p class="text-2xl font-extrabold text-amber-600 mt-1">{{ $summary['avg_time_to_claim_minutes'] }} min</p></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-5">
+        <div class="ui-card ui-card-body"><p class="text-sm font-medium text-tgtg-muted">মোট ব্যবহারকারী</p><p class="text-2xl sm:font-display font-black text-4xl leading-none text-tgtg-teal mt-1">{{ $summary['total_users'] }}</p></div>
+        <div class="ui-card ui-card-body"><p class="text-sm font-medium text-tgtg-muted">তালিকা / মেয়াদোত্তীর্ণ</p><p class="text-2xl sm:font-display font-black text-4xl leading-none text-tgtg-teal mt-1">{{ $summary['total_listings'] }} <span class="text-base font-medium text-tgtg-muted">/ {{ $summary['expired_listings'] }}</span></p></div>
+        <div class="ui-card ui-card-body"><p class="text-sm font-medium text-tgtg-muted">দাবির হার</p><p class="text-2xl sm:font-display font-black text-4xl leading-none text-tgtg-teal mt-1">{{ $summary['claim_rate_pct'] }}%</p></div>
+        <div class="ui-card ui-card-body"><p class="text-sm font-medium text-tgtg-muted">পুনর্বণ্টিত খাদ্য</p><p class="text-2xl sm:font-display font-black text-4xl leading-none text-tgtg-teal mt-1">{{ $summary['kg_redistributed'] }} কেজি</p></div>
+        <div class="ui-card ui-card-body"><p class="text-sm font-medium text-tgtg-muted">গড় দাবি করার সময়</p><p class="text-2xl sm:font-display font-black text-4xl leading-none text-tgtg-teal mt-1">{{ $summary['avg_time_to_claim_minutes'] }} মিনিট</p></div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        <div class="sofra-card p-5">
-            <h3 class="font-bold text-stone-900 mb-3">Users by Role</h3>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
+        <div class="ui-card ui-card-body">
+            <h2 class="font-display font-extrabold uppercase tracking-normal text-xl leading-tight text-tgtg-teal mb-3">ভূমিকা অনুযায়ী ব্যবহারকারী</h2>
             <canvas id="usersRoleChart" height="150"></canvas>
         </div>
-        <div class="sofra-card p-5">
-            <h3 class="font-bold text-stone-900 mb-3">Point Level Distribution</h3>
+        <div class="ui-card ui-card-body">
+            <h2 class="font-display font-extrabold uppercase tracking-normal text-xl leading-tight text-tgtg-teal mb-3">পয়েন্ট স্তর বিভাজন</h2>
             <canvas id="levelDistChart" height="150"></canvas>
         </div>
-        <div class="sofra-card p-5">
-            <h3 class="font-bold text-stone-900 mb-3">Daily Listings vs. Claims</h3>
+        <div class="ui-card ui-card-body">
+            <h2 class="font-display font-extrabold uppercase tracking-normal text-xl leading-tight text-tgtg-teal mb-3">দৈনিক তালিকা বনাম দাবি</h2>
             <canvas id="dailyTrendsChart" height="150"></canvas>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <div class="sofra-card p-5">
-            <h3 class="font-bold text-stone-900 mb-3">Top Donors</h3>
-            <ul class="divide-y divide-stone-100 text-sm">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+        <div class="ui-card ui-card-body">
+            <h2 class="font-display font-extrabold uppercase tracking-normal text-xl leading-tight text-tgtg-teal mb-3">শীর্ষ দাতাবৃন্দ</h2>
+            <ul class="divide-y divide-[#e3e8e8] text-base">
                 @forelse($summary['top_donors'] ?? [] as $td)
-                    <li class="py-2.5 flex justify-between"><span>{{ $td['name'] }} <span class="text-xs text-stone-400 capitalize">({{ $td['donor_type'] }})</span></span><strong class="font-mono text-emerald-700">{{ $td['points'] }} pts</strong></li>
+                    <li class="py-3 flex justify-between"><span>{{ $td['name'] }} <span class="text-sm text-tgtg-muted capitalize">({{ $td['donor_type'] }})</span></span><strong class="font-mono text-tgtg-teal">{{ $td['points'] }} পয়েন্ট</strong></li>
                 @empty
-                    <li class="py-3 text-stone-500 text-xs">No donor points yet.</li>
+                    <li class="py-3 text-tgtg-muted">এখনো কোনো দাতার পয়েন্ট নথিভুক্ত হয়নি।</li>
                 @endforelse
             </ul>
         </div>
-        <div class="sofra-card p-5">
-            <h3 class="font-bold text-stone-900 mb-3">Most Active Recipients</h3>
-            <ul class="divide-y divide-stone-100 text-sm">
+        <div class="ui-card ui-card-body">
+            <h2 class="font-display font-extrabold uppercase tracking-normal text-xl leading-tight text-tgtg-teal mb-3">সবচেয়ে সক্রিয় গ্রহীতা</h2>
+            <ul class="divide-y divide-[#e3e8e8] text-base">
                 @forelse($summary['top_recipients'] ?? [] as $tr)
-                    <li class="py-2.5 flex justify-between"><span>{{ $tr['name'] }}</span><strong class="font-mono text-stone-800">{{ $tr['fulfilled_claims'] }} fulfilled</strong></li>
+                    <li class="py-3 flex justify-between"><span>{{ $tr['name'] }}</span><strong class="font-mono text-tgtg-ink">{{ $tr['fulfilled_claims'] }} সম্পন্ন</strong></li>
                 @empty
-                    <li class="py-3 text-stone-500 text-xs">No fulfilled claims in this range.</li>
+                    <li class="py-3 text-tgtg-muted">এই পরিসরে কোনো সম্পন্ন দাবি নেই।</li>
                 @endforelse
             </ul>
         </div>
     </div>
 
-    <div class="sofra-card p-5">
-        <h3 class="font-bold text-stone-900 mb-2">Geographic Density Heatmap (Approximate Areas)</h3>
-        <div id="densityMap" class="w-full h-80 rounded-2xl border border-stone-200 overflow-hidden"></div>
+    <div class="ui-card ui-card-body">
+        <h2 class="font-display font-extrabold uppercase tracking-normal text-xl leading-tight text-tgtg-teal mb-2">ভৌগোলিক ঘনত্বের হিটম্যাপ (আনুমানিক এলাকা)</h2>
+        <div id="densityMap" class="w-full h-80 rounded-lg border border-[#e3e8e8] overflow-hidden"></div>
     </div>
 
     <script>
@@ -73,13 +73,14 @@
             const roleData = @json($summary['users_by_role']);
             const levelData = @json($summary['point_distribution']);
             const geoDensity = @json($summary['geo_density']);
+            const roleLabels = { donor: 'দাতা', recipient: 'গ্রহীতা', volunteer: 'স্বেচ্ছাসেবক', ngo: 'এনজিও', admin: 'অ্যাডমিন' };
 
             if (window.Chart) {
                 new window.Chart(document.getElementById('usersRoleChart'), {
                     type: 'doughnut',
                     data: {
-                        labels: Object.keys(roleData),
-                        datasets: [{ data: Object.values(roleData), backgroundColor: ['#047857', '#0284c7', '#d97706', '#7c3aed', '#dc2626'] }]
+                        labels: Object.keys(roleData).map(k => roleLabels[k] || k),
+                        datasets: [{ data: Object.values(roleData), backgroundColor: ['#00615f', '#252d2d', '#fdaf7d', '#03a97b', '#ff7973'] }]
                     }
                 });
 
@@ -87,7 +88,7 @@
                     type: 'bar',
                     data: {
                         labels: levelData.map(x => x.level),
-                        datasets: [{ label: 'Users', data: levelData.map(x => x.users), backgroundColor: '#0d9488', borderRadius: 8 }]
+                        datasets: [{ label: 'ব্যবহারকারী', data: levelData.map(x => x.users), backgroundColor: '#00615f', borderRadius: 6 }]
                     },
                     options: { scales: { y: { beginAtZero: true } } }
                 });
@@ -100,8 +101,8 @@
                     data: {
                         labels: days,
                         datasets: [
-                            { label: 'Listings', data: days.map(d => dl[d] || 0), borderColor: '#047857', tension: 0.3 },
-                            { label: 'Claims', data: days.map(d => dc[d] || 0), borderColor: '#0284c7', tension: 0.3 },
+                            { label: 'তালিকা', data: days.map(d => dl[d] || 0), borderColor: '#00615f', tension: 0.25 },
+                            { label: 'দাবি', data: days.map(d => dc[d] || 0), borderColor: '#252d2d', tension: 0.25 },
                         ]
                     },
                     options: { scales: { y: { beginAtZero: true } } }
@@ -114,10 +115,10 @@
                 geoDensity.forEach(pt => {
                     window.L.circleMarker([pt.lat, pt.lng], {
                         radius: Math.min(35, 8 + pt.count * 4),
-                        color: '#047857',
-                        fillColor: '#10b981',
+                        color: '#00615f',
+                        fillColor: '#67d695',
                         fillOpacity: 0.45
-                    }).bindPopup(`${pt.count} listing(s)`).addTo(map);
+                    }).bindPopup(`${pt.count}টি তালিকা`).addTo(map);
                 });
             }
         });

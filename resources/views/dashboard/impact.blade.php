@@ -1,76 +1,89 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">Donor Impact Dashboard</h2>
-                <p class="text-xs text-stone-500 mt-0.5">Cached 1 hour · Refreshed {{ \Illuminate\Support\Carbon::parse($impact['refreshed_at'])->diffForHumans() }}</p>
+                <h1 class="font-display font-medium text-2xl sm:text-3xl leading-tight text-tgtg-ink tracking-[-0.015em]">দাতার প্রভাব প্রতিবেদন</h1>
+                <p class="text-sm text-tgtg-muted mt-0.5">১ ঘণ্টা ক্যাশ করা · সর্বশেষ হালনাগাদ {{ \Illuminate\Support\Carbon::parse($impact['refreshed_at'])->diffForHumans() }}</p>
             </div>
-            <a href="{{ route('dashboard.impact', ['refresh' => 1]) }}" class="sofra-btn-secondary">↻ Refresh Metrics</a>
+            <a href="{{ route('dashboard.impact', ['refresh' => 1]) }}" class="ui-btn-secondary self-start sm:self-auto">তথ্য রিফ্রেশ করুন</a>
         </div>
     </x-slot>
 
-    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
-        <div class="sofra-card p-5"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Food Saved</p><p class="text-2xl font-extrabold text-emerald-700 mt-1">{{ $impact['food_saved_kg'] }} kg</p></div>
-        <div class="sofra-card p-5"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">CO₂e Prevented</p><p class="text-2xl font-extrabold text-teal-700 mt-1">{{ $impact['co2_saved_kg'] }} kg</p></div>
-        <div class="sofra-card p-5"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Equivalent Meals</p><p class="text-2xl font-extrabold text-stone-900 mt-1">{{ $impact['meals'] }}</p></div>
-        <div class="sofra-card p-5"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Streak (Cur / Best)</p><p class="text-2xl font-extrabold text-amber-600 mt-1">{{ $impact['current_streak'] }} / {{ $impact['longest_streak'] }}d</p></div>
-        <div class="sofra-card p-5 col-span-2 lg:col-span-1"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Vs. Average</p><p class="text-2xl font-extrabold text-indigo-700 mt-1">{{ $impact['average_ratio'] }}×</p><p class="text-[11px] text-stone-400">Avg: {{ $impact['platform_avg_kg'] }} kg</p></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+        <div data-reveal data-reveal-delay="0" class="ui-card-interactive sofra-spotlight ui-card-body">
+            <p class="text-xs font-medium text-tgtg-muted">বাঁচানো খাবার</p>
+            <p class="font-display font-medium text-3xl text-tgtg-teal mt-2 tabular-nums" data-count="{{ $impact['food_saved_kg'] }}" data-count-decimals="1" data-count-suffix=" কেজি">{{ $impact['food_saved_kg'] }} কেজি</p>
+        </div>
+        <div data-reveal data-reveal-delay="50" class="ui-card-interactive sofra-spotlight ui-card-body">
+            <p class="text-xs font-medium text-tgtg-muted">CO₂e নিঃসরণ রোধ</p>
+            <p class="font-display font-medium text-3xl text-tgtg-emerald mt-2 tabular-nums" data-count="{{ $impact['co2_saved_kg'] }}" data-count-decimals="1" data-count-suffix=" কেজি">{{ $impact['co2_saved_kg'] }} কেজি</p>
+        </div>
+        <div data-reveal data-reveal-delay="100" class="ui-card-interactive sofra-spotlight ui-card-body">
+            <p class="text-xs font-medium text-tgtg-muted">সমতুল্য খাবার (বেলা)</p>
+            <p class="font-display font-medium text-3xl text-tgtg-ink mt-2 tabular-nums" data-count="{{ $impact['meals'] }}">{{ $impact['meals'] }}</p>
+        </div>
+        <div data-reveal data-reveal-delay="150" class="ui-card-interactive sofra-spotlight ui-card-body">
+            <p class="text-xs font-medium text-tgtg-muted">ধারাবাহিকতা (বর্তমান / সেরা)</p>
+            <p class="font-display font-medium text-3xl text-tgtg-ink mt-2 tabular-nums">{{ $impact['current_streak'] }} / {{ $impact['longest_streak'] }} দিন</p>
+        </div>
+        <div data-reveal data-reveal-delay="200" class="ui-card-interactive sofra-spotlight ui-card-body">
+            <p class="text-xs font-medium text-tgtg-muted">প্ল্যাটফর্ম গড়ের তুলনায়</p>
+            <p class="font-display font-medium text-3xl text-tgtg-ink mt-2 tabular-nums">{{ $impact['average_ratio'] }}×</p>
+            <p class="text-xs text-tgtg-muted mt-1 tabular-nums">গড় {{ $impact['platform_avg_kg'] }} কেজি</p>
+        </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        <div class="lg:col-span-2 sofra-card p-6">
-            <h3 class="font-bold text-stone-900 mb-4">Monthly Food Rescued (kg)</h3>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+        <div data-reveal class="lg:col-span-2 ui-card ui-card-body">
+            <h2 class="font-display font-medium text-xl text-tgtg-ink mb-4">মাসিক উদ্ধারকৃত খাবার (কেজি)</h2>
             <canvas id="impactMonthlyChart" height="125"></canvas>
         </div>
 
-        <div class="sofra-card p-6 flex flex-col justify-between">
+        <div data-reveal data-reveal-delay="90" class="ui-card ui-card-body flex flex-col justify-between space-y-5">
             <div>
-                <h3 class="font-bold text-stone-900 mb-3">Level & Badges</h3>
-                <div class="flex items-center gap-3 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
-                    <span class="text-3xl">{{ $impact['level_icon'] }}</span>
-                    <div>
-                        <p class="text-xl font-extrabold text-stone-900">{{ $impact['level'] }}</p>
-                        <p class="text-xs text-emerald-800 font-semibold">{{ $impact['points'] }} total points</p>
-                    </div>
+                <h2 class="font-display font-medium text-xl text-tgtg-ink mb-4">লেভেল ও ব্যাজ</h2>
+                <div class="p-4 rounded-xl bg-tgtg-cream border border-[#182220]/[0.08]">
+                    <p class="font-display font-medium text-2xl text-tgtg-teal">{{ $impact['level'] }}</p>
+                    <p class="text-sm text-tgtg-muted mt-0.5 tabular-nums">মোট {{ $impact['points'] }} পয়েন্ট</p>
                 </div>
                 @if($impact['next_level'])
                     <div class="mt-4">
-                        <div class="flex justify-between text-xs text-stone-500 mb-1.5 font-medium">
-                            <span>Progress to {{ $impact['next_level'] }}</span>
+                        <div class="flex justify-between text-xs text-tgtg-muted mb-2 font-medium tabular-nums">
+                            <span>{{ $impact['next_level'] }} লেভেলে অগ্রগতি</span>
                             <span>{{ $impact['level_progress_pct'] }}%</span>
                         </div>
-                        <div class="w-full bg-stone-200 rounded-full h-2.5 overflow-hidden">
-                            <div class="bg-emerald-600 h-2.5 rounded-full transition-all" style="width: {{ $impact['level_progress_pct'] }}%"></div>
+                        <div class="sofra-route-rail h-2">
+                            <div class="sofra-route-rail-fill" style="width: {{ $impact['level_progress_pct'] }}%"></div>
                         </div>
                     </div>
                 @endif
             </div>
-            <div class="mt-5 flex flex-wrap gap-2">
+            <div class="flex flex-wrap gap-2">
                 @forelse($impact['badges'] as $b)
-                    <span class="sofra-badge bg-emerald-50 border border-emerald-200 text-emerald-900 py-1" title="{{ $b['description'] }}">{{ $b['icon'] }} {{ $b['name'] }}</span>
+                    <span class="ui-badge-green" title="{{ $b['description'] }}">{{ $b['name'] }}</span>
                 @empty
-                    <p class="text-xs text-stone-500">Complete donations to unlock milestone badges.</p>
+                    <p class="text-sm text-tgtg-muted">মাইলফলক ব্যাজ অর্জন করতে খাবার দান সম্পন্ন করুন।</p>
                 @endforelse
             </div>
         </div>
     </div>
 
-    <div class="sofra-card p-6">
-        <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-stone-900">90-Day Donation Calendar Heatmap</h3>
-            <span class="text-xs text-stone-400">Less ⬜ 🟩 🌲 More</span>
+    <div data-reveal class="ui-card ui-card-body">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="font-display font-medium text-xl text-tgtg-ink">৯০-দিনের দান কার্যক্রম</h2>
+            <span class="font-mono text-xs text-tgtg-muted">১টি ঘর = ১ দিন</span>
         </div>
-        <div class="grid gap-1.5" style="grid-template-columns: repeat(18, minmax(0, 1fr));">
+        <div class="grid grid-cols-10 sm:grid-cols-15 md:grid-cols-18 gap-1.5">
             @foreach($impact['heatmap'] as $cell)
                 @php
                     $bg = match (true) {
-                        $cell['count'] >= 3 => 'bg-emerald-700',
-                        $cell['count'] === 2 => 'bg-emerald-500',
-                        $cell['count'] === 1 => 'bg-emerald-300',
-                        default => 'bg-stone-100',
+                        $cell['count'] >= 3 => 'bg-tgtg-teal',
+                        $cell['count'] === 2 => 'bg-tgtg-emerald',
+                        $cell['count'] === 1 => 'bg-tgtg-mint',
+                        default => 'bg-[#EAE5DC]',
                     };
                 @endphp
-                <div class="h-4 sm:h-5 rounded {{ $bg }}" title="{{ $cell['date'] }}: {{ $cell['count'] }} donation(s)"></div>
+                <div class="h-5 rounded {{ $bg }} transition-transform duration-150 hover:scale-110" title="{{ $cell['date'] }}: {{ $cell['count'] }}টি দান"></div>
             @endforeach
         </div>
     </div>
@@ -85,13 +98,21 @@
                     data: {
                         labels: trend.map(t => t.month),
                         datasets: [{
-                            label: 'Food Saved (kg)',
+                            label: 'বাঁচানো খাবার (কেজি)',
                             data: trend.map(t => t.kg),
-                            backgroundColor: '#047857',
-                            borderRadius: 8,
+                            backgroundColor: '#123C35',
+                            hoverBackgroundColor: '#196B57',
+                            borderRadius: 6,
                         }],
                     },
-                    options: { responsive: true, scales: { y: { beginAtZero: true } } }
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { grid: { display: false } },
+                            y: { beginAtZero: true, grid: { color: 'rgba(24, 34, 32, 0.06)' } }
+                        }
+                    }
                 });
             }
         });

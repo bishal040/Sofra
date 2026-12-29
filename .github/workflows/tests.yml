@@ -54,4 +54,6 @@ jobs:
           DB_DATABASE: sofra_test
           DB_USERNAME: root
           DB_PASSWORD: root
-        run: php artisan test
+        run: |
+          cp -n .env.example .env || true
+          php artisan test

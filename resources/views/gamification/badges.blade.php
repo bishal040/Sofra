@@ -1,30 +1,37 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="text-xl font-bold text-gray-900">Levels & Achievement Badges (F-11)</h2>
-        <p class="text-sm text-gray-500">Current Level: {{ $user->level?->badge_icon }} <strong>{{ $user->level?->name ?? 'Bronze' }}</strong> ({{ $user->total_points }} pts)</p>
+        <div>
+            <h1 class="font-display font-black uppercase tracking-normal text-2xl sm:text-3xl leading-tight text-tgtg-teal">স্তর ও অর্জন ব্যাজসমূহ</h1>
+            <p class="text-sm text-tgtg-muted">বর্তমান স্তর: <strong class="text-tgtg-ink">{{ $user->level?->name ?? 'ব্রোঞ্জ' }}</strong> ({{ $user->total_points }} পয়েন্ট)</p>
+        </div>
     </x-slot>
 
-    <div class="rounded-xl bg-white border p-5 mb-6">
-        <h3 class="font-semibold text-gray-900 mb-3">Progression Tiers</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+    <div class="ui-card ui-card-body mb-5">
+        <h2 class="font-display font-extrabold uppercase tracking-normal text-xl leading-tight text-tgtg-teal mb-3">অগ্রগতির ধাপসমূহ</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             @foreach($levels as $lvl)
-                <div class="p-3 rounded-lg border text-center {{ $user->level_id === $lvl->id ? 'border-emerald-500 bg-emerald-50' : 'bg-gray-50' }}">
-                    <p class="text-2xl">{{ $lvl->badge_icon }}</p>
-                    <p class="font-semibold text-sm mt-1">{{ $lvl->name }}</p>
-                    <p class="text-xs text-gray-500">{{ $lvl->min_points }}{{ $lvl->max_points ? '–'.$lvl->max_points : '+' }} pts</p>
+                <div class="p-4 rounded-lg border {{ $user->level_id === $lvl->id ? 'border-tgtg-teal bg-tgtg-mint-soft' : 'border-[#e3e8e8] bg-tgtg-cream' }}">
+                    <p class="font-display font-extrabold uppercase tracking-normal text-xl leading-tight text-tgtg-teal">{{ $lvl->name }}</p>
+                    <p class="text-sm text-tgtg-muted mt-0.5">{{ $lvl->min_points }}{{ $lvl->max_points ? ' – '.$lvl->max_points : '+' }} পয়েন্ট</p>
+                    @if($user->level_id === $lvl->id)
+                        <span class="ui-badge-green mt-2">বর্তমান ধাপ</span>
+                    @endif
                 </div>
             @endforeach
         </div>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         @foreach($badges as $b)
             @php $earned = in_array($b->id, $earnedIds); @endphp
-            <div class="rounded-xl border p-4 {{ $earned ? 'bg-emerald-50 border-emerald-300' : 'bg-white opacity-60' }}">
-                <p class="text-3xl">{{ $b->icon }}</p>
-                <h4 class="font-semibold text-gray-900 mt-2">{{ $b->name }}</h4>
-                <p class="text-xs text-gray-600 mt-1">{{ $b->description }}</p>
-                <p class="text-xs mt-2 font-medium {{ $earned ? 'text-emerald-700' : 'text-gray-400' }}">{{ $earned ? '✓ Earned' : 'Locked' }}</p>
+            <div class="ui-card ui-card-body {{ $earned ? 'border-tgtg-teal' : 'opacity-70' }} flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-display font-extrabold uppercase tracking-normal text-xl leading-tight text-tgtg-teal">{{ $b->name }}</h3>
+                        <span class="{{ $earned ? 'ui-badge-green' : 'ui-badge-slate' }}">{{ $earned ? 'অর্জিত' : 'লক করা' }}</span>
+                    </div>
+                    <p class="text-base text-tgtg-muted mt-2">{{ $b->description }}</p>
+                </div>
             </div>
         @endforeach
     </div>

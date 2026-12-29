@@ -26,6 +26,14 @@ use App\Models\FoodListing;
 use Illuminate\Support\Facades\Route;
 
 // Public discovery: welcome, interactive map (F-05), ranked search (F-04), public listing detail
+Route::post('/locale/{locale}', function (string $locale) {
+    if (in_array($locale, ['bn', 'en'], true)) {
+        session(['locale' => $locale]);
+    }
+
+    return response()->json(['locale' => session('locale', 'bn')]);
+})->name('locale.switch');
+
 Route::get('/', function () {
     return view('welcome', [
         'activeCount' => FoodListing::query()->publiclyDiscoverable()->count(),

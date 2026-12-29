@@ -139,6 +139,8 @@ class ArchitectureCompletenessAndPerformanceTest extends TestCase
         $donor = User::factory()->donor()->create(['last_ip' => '203.0.113.42']);
         $recipient = User::factory()->recipient()->create();
         $listing = FoodListing::factory()->for($donor, 'donor')->create([
+            'quantity' => 5,
+            'available_quantity' => 5,
             'published_at' => now()->subMinutes(30),
         ]);
 

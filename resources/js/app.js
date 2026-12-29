@@ -6,6 +6,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import Chart from 'chart.js/auto';
 import { initMotion } from './motion';
+import { initI18n } from './i18n';
 
 window.Alpine = Alpine;
 
@@ -20,6 +21,7 @@ Alpine.start();
 
 const boot = () => {
     initMotion();
+    initI18n();
     window.dispatchEvent(new CustomEvent('sofra:ready'));
 };
 

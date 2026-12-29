@@ -1,27 +1,35 @@
 <x-app-layout>
-    <x-slot name="header"><h2 class="text-xl font-bold text-gray-900">Dispute #{{ $dispute->id }}</h2></x-slot>
-
-    <div class="rounded-xl bg-white border p-6 space-y-4 max-w-3xl">
-        <div class="flex justify-between text-sm">
-            <span><strong>Reporter:</strong> {{ $dispute->reporter->name }}</span>
-            <span><strong>Respondent:</strong> {{ $dispute->respondent->name }}</span>
-            <span class="px-2 py-0.5 rounded bg-gray-100">{{ $dispute->status->label() }}</span>
+    <x-slot name="header">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h1 class="font-display font-black uppercase tracking-normal text-2xl sm:text-3xl leading-tight text-tgtg-teal">বিরোধ #{{ $dispute->id }}</h1>
+            <a href="{{ route('disputes.index') }}" class="ui-btn-secondary self-start sm:self-auto">বিরোধসমূহে ফিরে যান</a>
         </div>
-        <p class="text-sm"><strong>Reason:</strong> {{ $dispute->reason_category }}</p>
-        <p class="text-gray-700">{{ $dispute->description }}</p>
+    </x-slot>
+
+    <div class="ui-card ui-card-body space-y-4 max-w-3xl">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-base">
+            <div class="p-3 rounded-lg bg-tgtg-cream border border-[#e3e8e8]"><span class="text-sm text-tgtg-muted block">অভিযোগকারী</span><strong>{{ $dispute->reporter->name }}</strong></div>
+            <div class="p-3 rounded-lg bg-tgtg-cream border border-[#e3e8e8]"><span class="text-sm text-tgtg-muted block">অভিযুক্ত</span><strong>{{ $dispute->respondent->name }}</strong></div>
+            <div class="p-3 rounded-lg bg-tgtg-cream border border-[#e3e8e8]"><span class="text-sm text-tgtg-muted block">অবস্থা</span><strong>{{ $dispute->status->label() }}</strong></div>
+        </div>
+
+        <div class="text-base space-y-2">
+            <p><strong class="text-tgtg-ink">কারণ:</strong> <span class="capitalize">{{ str_replace('_', ' ', $dispute->reason_category) }}</span></p>
+            <p class="text-[#3d4848] leading-relaxed">{{ $dispute->description }}</p>
+        </div>
 
         @if($dispute->evidence->isNotEmpty())
-            <div class="grid grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 @foreach($dispute->evidence as $ev)
-                    <img src="{{ asset('storage/'.$ev->file_path) }}" alt="Evidence" class="rounded-lg border h-32 w-full object-cover">
+                    <img src="{{ asset('storage/'.$ev->file_path) }}" alt="প্রমাণ" class="rounded-lg border border-[#e3e8e8] h-40 w-full object-cover">
                 @endforeach
             </div>
         @endif
 
         @if($dispute->resolution)
-            <div class="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-sm">
-                <p><strong>Ruling:</strong> {{ $dispute->resolution->label() }} · <strong>Consequence:</strong> {{ $dispute->consequence?->label() }}</p>
-                <p class="mt-1">{{ $dispute->resolution_note }}</p>
+            <div class="p-4 rounded-lg bg-tgtg-mint-soft border border-[#a9dfc0] text-base text-tgtg-deep space-y-1">
+                <p><strong>অ্যাডমিনের সিদ্ধান্ত:</strong> {{ $dispute->resolution->label() }} · <strong>পদক্ষেপ:</strong> {{ $dispute->consequence?->label() }}</p>
+                <p>{{ $dispute->resolution_note }}</p>
             </div>
         @endif
     </div>

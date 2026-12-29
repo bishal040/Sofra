@@ -1,61 +1,78 @@
 <x-app-layout>
+    @php
+        $bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+        $toBn = fn ($v) => str_replace(['0','1','2','3','4','5','6','7','8','9'], $bnDigits, (string) $v);
+    @endphp
+
     <x-slot name="header">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">Donor Dashboard</h2>
-                <p class="text-xs sm:text-sm text-stone-500 mt-0.5">{{ auth()->user()->donor_type?->label() }} · {{ $impact['level_icon'] }} {{ $impact['level'] }} ({{ $impact['points'] }} pts)</p>
+                <h1 class="font-bold text-2xl sm:text-3xl text-tgtg-ink">খাদ্যদাতা ড্যাশবোর্ড</h1>
+                <p class="text-[15px] text-gray-600 mt-0.5">স্তর: <strong class="text-tgtg-teal">{{ $impact['level'] }}</strong> ({{ $toBn($impact['points']) }} পয়েন্ট)</p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <a href="{{ route('listings.create') }}" class="sofra-btn-primary">+ Share Surplus Food</a>
-                <a href="{{ route('dashboard.impact') }}" class="sofra-btn-secondary">Impact Report</a>
+                <a href="{{ route('listings.create') }}" class="ui-btn-primary">+ উদ্বৃত্ত খাবার পোস্ট করুন</a>
+                <a href="{{ route('dashboard.impact') }}" class="ui-btn-secondary">প্রভাব প্রতিবেদন</a>
             </div>
         </div>
     </x-slot>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div class="sofra-card p-5"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Donations Fulfilled</p><p class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">{{ $impact['donation_count'] }}</p></div>
-        <div class="sofra-card p-5"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Food Saved</p><p class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">{{ $impact['food_saved_kg'] }} <span class="text-sm font-semibold text-stone-400">kg</span></p></div>
-        <div class="sofra-card p-5"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">CO₂e Prevented</p><p class="text-2xl sm:text-3xl font-extrabold text-teal-700 mt-1">{{ $impact['co2_saved_kg'] }} <span class="text-sm font-semibold text-stone-400">kg</span></p></div>
-        <div class="sofra-card p-5"><p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Current Streak</p><p class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">{{ $impact['current_streak'] }} <span class="text-sm font-semibold text-stone-400">days</span></p></div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+        <div data-reveal class="ui-card-interactive ui-card-body">
+            <p class="text-sm font-semibold text-gray-500">সম্পন্ন দান</p>
+            <p class="font-bold text-3xl sm:text-4xl text-tgtg-ink mt-1.5" data-count="{{ $impact['donation_count'] }}">{{ $toBn($impact['donation_count']) }}</p>
+        </div>
+        <div data-reveal data-reveal-delay="60" class="ui-card-interactive ui-card-body">
+            <p class="text-sm font-semibold text-gray-500">রক্ষিত খাবার</p>
+            <p class="font-bold text-3xl sm:text-4xl text-tgtg-teal mt-1.5" data-count="{{ $impact['food_saved_kg'] }}" data-count-decimals="1" data-count-suffix=" কেজি">{{ $toBn($impact['food_saved_kg']) }} কেজি</p>
+        </div>
+        <div data-reveal data-reveal-delay="120" class="ui-card-interactive ui-card-body">
+            <p class="text-sm font-semibold text-gray-500">কার্বন রোধ</p>
+            <p class="font-bold text-3xl sm:text-4xl text-tgtg-emerald mt-1.5" data-count="{{ $impact['co2_saved_kg'] }}" data-count-decimals="1" data-count-suffix=" কেজি">{{ $toBn($impact['co2_saved_kg']) }} কেজি</p>
+        </div>
+        <div data-reveal data-reveal-delay="180" class="ui-card-interactive ui-card-body">
+            <p class="text-sm font-semibold text-gray-500">চলমান ধারা</p>
+            <p class="font-bold text-3xl sm:text-4xl text-tgtg-ink mt-1.5" data-count="{{ $impact['current_streak'] }}" data-count-suffix=" দিন">{{ $toBn($impact['current_streak']) }} দিন</p>
+        </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="sofra-card p-5 sm:p-6">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="font-bold text-stone-900">Incoming Active Claims</h3>
-                <span class="sofra-badge bg-emerald-50 text-emerald-800">{{ $incomingClaims->count() }} awaiting handoff</span>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="ui-card ui-card-body">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="font-bold text-xl text-tgtg-ink">হস্তান্তরের অপেক্ষায় অনুরোধ</h2>
+                <span class="ui-badge-green">{{ $toBn($incomingClaims->count()) }}টি সক্রিয়</span>
             </div>
-            <div class="divide-y divide-stone-100">
+            <div class="divide-y divide-gray-100">
                 @forelse($incomingClaims as $claim)
-                    <div class="py-3.5 flex items-center justify-between gap-3">
+                    <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div class="min-w-0">
-                            <a href="{{ route('claims.show', $claim) }}" class="font-semibold text-stone-900 hover:text-emerald-700 truncate block">{{ $claim->listing->title }}</a>
-                            <p class="text-xs text-stone-500 mt-0.5">{{ $claim->claimant->name }} · {{ $claim->quantity_claimed }} {{ $claim->listing->unit }} · By {{ $claim->pickup_deadline->format('H:i') }}</p>
+                            <a href="{{ route('claims.show', $claim) }}" class="text-base font-bold text-tgtg-ink hover:text-tgtg-teal">{{ $claim->listing->title }}</a>
+                            <p class="text-sm text-gray-600 mt-0.5">{{ $claim->claimant->name }} · {{ $toBn($claim->quantity_claimed) }} {{ $claim->listing->unit }} · সময়সীমা {{ $toBn($claim->pickup_deadline->format('H:i')) }}</p>
                         </div>
-                        <a href="{{ route('claims.show', $claim) }}" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold hover:bg-emerald-100 shrink-0">Verify Code</a>
+                        <a href="{{ route('claims.show', $claim) }}" class="ui-btn-sm bg-tgtg-teal text-white hover:bg-tgtg-emerald self-start sm:self-auto shrink-0">কোড যাচাই</a>
                     </div>
                 @empty
-                    <p class="text-sm text-stone-500 py-6 text-center">No active claims awaiting handoff.</p>
+                    <p class="text-base text-gray-500 py-8 text-center">এই মুহূর্তে হস্তান্তরের অপেক্ষায় কোনো অনুরোধ নেই।</p>
                 @endforelse
             </div>
         </div>
 
-        <div class="sofra-card p-5 sm:p-6">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="font-bold text-stone-900">Your Active Listings</h3>
-                <a href="{{ route('listings.index') }}" class="text-xs font-semibold text-emerald-700 hover:underline">Manage all →</a>
+        <div class="ui-card ui-card-body">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="font-bold text-xl text-tgtg-ink">আপনার সক্রিয় খাবারের তালিকা</h2>
+                <a href="{{ route('listings.index') }}" class="text-[15px] font-bold text-tgtg-teal hover:underline">সব দেখুন →</a>
             </div>
-            <div class="divide-y divide-stone-100">
+            <div class="divide-y divide-gray-100">
                 @forelse($activeListings as $item)
-                    <div class="py-3.5 flex items-center justify-between gap-3">
+                    <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div class="min-w-0">
-                            <a href="{{ route('listings.show', $item) }}" class="font-semibold text-stone-900 hover:text-emerald-700 truncate block">{{ $item->title }}</a>
-                            <p class="text-xs text-stone-500 mt-0.5">{{ $item->available_quantity }}/{{ $item->quantity }} {{ $item->unit }} left · {{ $item->status->label() }}</p>
+                            <a href="{{ route('listings.show', $item) }}" class="text-base font-bold text-tgtg-ink hover:text-tgtg-teal">{{ $item->title }}</a>
+                            <p class="text-sm text-gray-600 mt-0.5">{{ $toBn($item->available_quantity) }}/{{ $toBn($item->quantity) }} {{ $item->unit }} বাকি</p>
                         </div>
-                        <span class="sofra-badge bg-stone-100 text-stone-700 shrink-0">{{ $item->remainingMinutes() }}m left</span>
+                        <span class="ui-badge-slate self-start sm:self-auto shrink-0">{{ $toBn($item->remainingMinutes()) }} মি. বাকি</span>
                     </div>
                 @empty
-                    <p class="text-sm text-stone-500 py-6 text-center">No active listings. <a href="{{ route('listings.create') }}" class="text-emerald-700 font-semibold underline">Share your first meal</a>.</p>
+                    <p class="text-base text-gray-500 py-8 text-center">কোনো সক্রিয় তালিকা নেই। <a href="{{ route('listings.create') }}" class="text-tgtg-teal font-bold underline">নতুন খাবার পোস্ট করুন</a>।</p>
                 @endforelse
             </div>
         </div>

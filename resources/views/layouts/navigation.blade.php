@@ -203,7 +203,18 @@
                 </nav>
 
                 <!-- কাস্টম রাইট অ্যাকশন -->
-                <div class="hidden md:flex items-center gap-3.5 shrink-0">
+                <div class="hidden md:flex items-center gap-3 shrink-0">
+                    <!-- ভাষা পরিবর্তন বাটন (বাং / EN) -->
+                    <button type="button"
+                            data-no-i18n
+                            data-lang-toggle
+                            onclick="window.sofraToggleLocale && window.sofraToggleLocale()"
+                            title="Switch Language (বাংলা / English)"
+                            class="inline-flex items-center gap-0.5 p-1 rounded-full bg-tgtg-cream border border-[#064E3B]/15 hover:border-tgtg-teal transition-colors shrink-0">
+                        <span data-lang-pill="bn" class="px-2 py-0.5 rounded-full text-xs font-bold bg-tgtg-teal text-white shadow-sm transition-colors">বাং</span>
+                        <span data-lang-pill="en" class="px-2 py-0.5 rounded-full text-xs font-bold text-gray-500 transition-colors">EN</span>
+                    </button>
+
                     @auth
                         <a href="{{ route('dashboard') }}" class="ui-btn-primary rounded-full px-6 min-h-[48px] text-[18px]">
                             আমার ড্যাশবোর্ড
@@ -219,11 +230,22 @@
                     @endauth
                 </div>
 
-                <!-- মোবাইল মেনু বাটন -->
-                <button @click="mobileOpen = !mobileOpen" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-gray-200 bg-tgtg-cream text-tgtg-ink hover:border-tgtg-teal transition-colors" aria-label="মেনু">
-                    <svg x-show="!mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-                    <svg x-show="mobileOpen" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
+                <!-- মোবাইল ভাষা ও মেনু বাটন -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button type="button"
+                            data-no-i18n
+                            data-lang-toggle
+                            onclick="window.sofraToggleLocale && window.sofraToggleLocale()"
+                            title="Switch Language (বাংলা / English)"
+                            class="inline-flex items-center gap-0.5 p-1 rounded-full bg-tgtg-cream border border-[#064E3B]/15">
+                        <span data-lang-pill="bn" class="px-2 py-0.5 rounded-full text-xs font-bold bg-tgtg-teal text-white">বাং</span>
+                        <span data-lang-pill="en" class="px-2 py-0.5 rounded-full text-xs font-bold text-gray-500">EN</span>
+                    </button>
+                    <button @click="mobileOpen = !mobileOpen" type="button" class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-gray-200 bg-tgtg-cream text-tgtg-ink hover:border-tgtg-teal transition-colors" aria-label="মেনু">
+                        <svg x-show="!mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                        <svg x-show="mobileOpen" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
             </div>
         </div>
 
