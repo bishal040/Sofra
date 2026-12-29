@@ -1,0 +1,8 @@
+# Architecture & Implementation Decisions
+
+1. **Single `users` Table with Role Enum (SRS §2.3):** `donor`, `recipient`, `volunteer`, `ngo`, and `admin` share one `users` table with a `role` enum and nullable `donor_type` (`restaurant` | `household`) plus role-specific nullable fields (`organization_name`, `ngo_opt_in`, etc.).
+2. **Database Portability for Tests & Local Dev:** All migrations and queries avoid engine-locked syntax so the full application and test suite run cleanly on both MySQL 8.0 and SQLite. Spatial filtering uses indexed bounding boxes on `approximate_lat`/`approximate_lng` followed by exact PHP Haversine distance calculation in `GeoService`.
+3. **NFR-10 Privacy Enforcement:** Every household listing stores both exact (`lat`, `lng`) and ~200m offset (`approximate_lat`, `approximate_lng`) coordinates at creation time. Public GeoJSON, search JSON, and unconfirmed listing views exclusively emit `approximate_lat`/`approximate_lng` and a redacted area label.
+4. **Optional Integrations Behind Contracts:** `SmsChannel` defaults to `LogSmsChannel` (`SOFRA_SMS_DRIVER=log`) and `PhotoClassifier` defaults to `NullPhotoClassifier` (`SOFRA_PHOTO_AI_ENABLED=false`) so the application works completely offline without external paid accounts.
+5. **Polling Chat (No WebSockets):** Per SRS §1.2, claim chat uses a lightweight Alpine.js 5-second polling loop against `GET /api/threads/{thread}/messages?after_id=...`.
+6. **Admin-Configurable Rules:** Ranking weights, point rules, level thresholds, and moderation rules are persisted in `system_settings`, `point_rules`, `levels`, and `moderation_rules` and edited live from `/admin/console`.
