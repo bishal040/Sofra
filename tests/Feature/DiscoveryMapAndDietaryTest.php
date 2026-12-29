@@ -105,7 +105,7 @@ class DiscoveryMapAndDietaryTest extends TestCase
 
         $peanutRow = collect($override)->firstWhere('title', 'Peanut Satay Skewers');
         $this->assertNotNull($peanutRow);
-        $this->assertContains('Peanuts', $peanutRow['allergen_warnings']);
+        $this->assertContains($peanuts->name, $peanutRow['allergen_warnings']);
     }
 
     public function test_f06_watch_zones_max_3_limit_and_batched_proximity_alerts(): void
