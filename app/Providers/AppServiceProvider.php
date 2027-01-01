@@ -8,6 +8,7 @@ use App\Services\Drivers\FlaskPhotoClassifier;
 use App\Services\Drivers\LogSmsChannel;
 use App\Services\Drivers\NullPhotoClassifier;
 use App\Services\Drivers\TwilioSmsChannel;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -29,6 +30,19 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        //
+        if (! $this->app->runningInConsole()) {
+            $host = request()->getHost();
+            if (
+                request()->header('X-Forwarded-Proto') === 'https'
+                || isset($_ENV['VERCEL'])
+                || isset($_SERVER['VERCEL'])
+                || str_ends_with($host, '.vercel.app')
+                || str_ends_with($host, '.lhr.life')
+                || str_ends_with($host, '.ngrok-free.app')
+                || str_ends_with($host, '.trycloudflare.com')
+            ) {
+                URL::forceScheme('https');
+            }
+        }
     }
 }

@@ -1,0 +1,8 @@
+/vendor
+/node_modules
+/.tools
+/tests
+/services/photo_ai
+/storage/logs/*
+/.git
+/.phpunit.cache
