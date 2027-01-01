@@ -36,6 +36,7 @@ class AppServiceProvider extends ServiceProvider
                 request()->header('X-Forwarded-Proto') === 'https'
                 || isset($_ENV['VERCEL'])
                 || isset($_SERVER['VERCEL'])
+                || getenv('VERCEL')
                 || str_ends_with($host, '.vercel.app')
                 || str_ends_with($host, '.lhr.life')
                 || str_ends_with($host, '.ngrok-free.app')
